@@ -288,7 +288,7 @@ def main():
     axes[0].set_ylabel("Predicted $E_m$ (eV)")
     fig.suptitle("Predicted vs. true migration barrier (XGBoost)")
     fig.tight_layout(rect=[0, 0, 1, 0.90])
-    fig.savefig(FIG_DIR / "si_fig_parity.png", dpi=280)
+    fig.savefig(FIG_DIR / "si_fig_parity.png", dpi=280, bbox_inches="tight")
     plt.close(fig)
 
     # 5. Residuals vs predicted -- same per-panel percentile-based x-range fix.
