@@ -51,6 +51,19 @@ original public sources, both openly licensed for redistribution.
     within-valence-group cross-validation check, and the dataset's
     exchange-correlation-functional composition.
 17. `17_build_tables.py` -- formats every results table.
+18. `18_prior_work_comparison.py` -- re-aggregates the public uMLIP-NEB
+    benchmark data without valence stratification, for comparison
+    against the stratified finding elsewhere in this pipeline.
+19. `19_cumulative_error_plot.py` -- cumulative-frequency-of-error plot
+    (empirical CDF of absolute error), all three protocols.
+20. `20_shap_interaction_heatmap.py` -- SHAP pairwise feature-interaction
+    strength for the top-10 features, multi_to_mono protocol only
+    (the one direction with a tree-based headline model and the one
+    that fails to beat the naive baseline).
+21. `21_physics_baseline.py` -- a literature-fixed, zero-shot size-mismatch
+    migration-barrier baseline (Shannon ionic radii vs. this pipeline's
+    own nearest-neighbor-distance descriptor), amplitude/offset only
+    calibrated by least squares.
 
 Shared helpers: `common_protocols.py` (train/test protocol definitions),
 `display_names.py` (human-readable labels for plots and tables),
