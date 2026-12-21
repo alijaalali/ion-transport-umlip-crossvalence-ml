@@ -65,12 +65,14 @@ for xi, feat in enumerate(feats):
     val = float(sobol[feat]["S_Ti"])
     color = COLOR_STRUCTURAL if feat in STRUCTURAL_FEATURES else COLOR_COMPOSITION
     _cone(ax, xi, 0.0, 0.0, max(val, 0.0005), color=color)
-    # Alternate the label's vertical offset for the low-value tail (where
-    # several cones sit close in both height and screen position) so
-    # adjacent value labels do not run into each other.
-    stagger = 0.016 if (xi >= 4 and xi % 2 == 1) else 0.0
-    ax.text(xi, 0.0, val + 0.012 + stagger, f"{val:.3f}", ha="center", va="bottom",
-            fontsize=8.0, zorder=10, fontweight="bold")
+    # 3D text has no working rotation in matplotlib, so each value label
+    # is written as one character per line instead of rotating the text
+    # -- a vertical stack reads top-to-bottom and takes up far less
+    # horizontal room than a horizontal string, which is what actually
+    # keeps adjacent cones' labels from running into each other.
+    vertical_label = "\n".join(f"{val:.3f}")
+    ax.text(xi, 0.0, val + 0.012, vertical_label, ha="center", va="bottom",
+            fontsize=8.0, zorder=10, fontweight="bold", linespacing=0.9)
 
 ax.set_xlim(-0.7, n - 0.3)
 ax.set_ylim(-0.8, 0.8)
