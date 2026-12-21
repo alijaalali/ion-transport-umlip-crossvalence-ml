@@ -65,14 +65,15 @@ for xi, feat in enumerate(feats):
     val = float(sobol[feat]["S_Ti"])
     color = COLOR_STRUCTURAL if feat in STRUCTURAL_FEATURES else COLOR_COMPOSITION
     _cone(ax, xi, 0.0, 0.0, max(val, 0.0005), color=color)
-    # 3D text has no working rotation in matplotlib, so each value label
-    # is written as one character per line instead of rotating the text
-    # -- a vertical stack reads top-to-bottom and takes up far less
-    # horizontal room than a horizontal string, which is what actually
-    # keeps adjacent cones' labels from running into each other.
-    vertical_label = "\n".join(f"{val:.3f}")
-    ax.text(xi, 0.0, val + 0.012, vertical_label, ha="center", va="bottom",
-            fontsize=8.0, zorder=10, fontweight="bold", linespacing=0.9)
+    # 3D text ignores a plain `rotation` kwarg (and set_rotation() after
+    # the fact), but its on-screen angle is derived from `zdir`, the
+    # direction the text is drawn "along" in data space, projected to
+    # screen coordinates -- zdir="z" reliably renders as vertical text at
+    # this view angle, reading bottom-to-top, taking far less horizontal
+    # room than a horizontal string and keeping adjacent cones' labels
+    # from running into each other.
+    ax.text(xi, 0.0, val + 0.012, f"{val:.3f}", zdir="z", ha="center", va="bottom",
+            fontsize=8.5, zorder=10, fontweight="bold")
 
 ax.set_xlim(-0.7, n - 0.3)
 ax.set_ylim(-0.8, 0.8)
