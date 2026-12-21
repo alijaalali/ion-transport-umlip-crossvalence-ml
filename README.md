@@ -64,6 +64,13 @@ original public sources, both openly licensed for redistribution.
     migration-barrier baseline (Shannon ionic radii vs. this pipeline's
     own nearest-neighbor-distance descriptor), amplitude/offset only
     calibrated by least squares.
+22. `22_replot_pareto_categories.py` -- replots the cost/accuracy (Pareto)
+    frontier with model-family colors and a legend (five broad families
+    instead of one entry per model), plus a shaded achievable-region
+    frontier.
+23. `23_sensitivity_cone_plot.py` -- a 3D cone ("corn"-spike) rendering
+    of the ten SHAP-ranked features' Sobol total-order sensitivity
+    indices, colored by feature type (composition vs. structural).
 
 Shared helpers: `common_protocols.py` (train/test protocol definitions),
 `display_names.py` (human-readable labels for plots and tables),
