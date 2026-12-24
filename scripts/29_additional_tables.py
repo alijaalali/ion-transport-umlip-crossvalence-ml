@@ -5,9 +5,7 @@ import pandas as pd
 
 BASE = Path(__file__).resolve().parents[1]
 MODELS_DIR = BASE / "models"
-MODELS_DIR.mkdir(exist_ok=True)
 TAB_DIR = BASE / "tables"
-TAB_DIR.mkdir(exist_ok=True)
 
 
 def write(name, text):
@@ -106,9 +104,9 @@ structures. Agreement: {n_match}/{n_checkable} ({100*n_match/n_checkable:.1f}\\%
 {len(mismatches)} disagreements below are excluded in the robustness check reported in the main
 text.}}
 \\label{{tab:mobile_cation_validation}}
-\\begin{{tabular}}{{lp{{4.5cm}}cc}}
+\\begin{{tabular}}{{l>{{\\centering\\arraybackslash}}p{{4.0cm}}>{{\\centering\\arraybackslash}}p{{2.2cm}}>{{\\centering\\arraybackslash}}p{{2.4cm}}}}
 \\toprule
-jid & Formula & Formula-assigned cation & Largest-displacement element \\\\
+jid & Formula & Assigned cation & Largest-displ.\\ element \\\\
 \\midrule
 {rows}\\bottomrule
 \\end{{tabular}}
@@ -137,7 +135,7 @@ ensemble. The Gaussian process's much wider intervals explain its higher empiric
 reported in main text Figure~7; its near-constant predictive variance leaves its
 error--uncertainty correlation undefined (zero variance) in two of three protocols.}}
 \\label{{tab:gp_uncertainty_detail}}
-\\begin{{tabular}}{{lcccc}}
+\\begin{{tabular}}{{l>{{\\centering\\arraybackslash}}p{{2.6cm}}>{{\\centering\\arraybackslash}}p{{2.6cm}}>{{\\centering\\arraybackslash}}p{{2.0cm}}>{{\\centering\\arraybackslash}}p{{2.0cm}}}}
 \\toprule
 Protocol & GP mean 95\\% width (eV) & Ensemble mean 95\\% width (eV) & GP $\\rho$(error,$\\sigma$) & Ensemble $\\rho$(error,$\\sigma$) \\\\
 \\midrule
