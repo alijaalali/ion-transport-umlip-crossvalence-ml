@@ -105,6 +105,20 @@ Shared helpers: `common_protocols.py` (train/test protocol definitions),
     reference lines.
 29. `29_additional_tables.py` -- builds the LaTeX table fragments for every
     analysis in `24`-`26` above.
+30. `30_full_hyperparameter_sweep_all_models.py` -- repeats the
+    hyperparameter-sensitivity sweep for every one of the 15 model
+    families (not just one), both directional protocols, to check whether
+    the directional pattern is stable across each model's own
+    capacity/regularization grid.
+31. `31_shap_sobol_robustness_suite.py` -- grouped permutation importance
+    (shuffling the structural- and composition-descriptor groups
+    together); the full pairwise correlation matrix among the top-10
+    SHAP-ranked features; a single-feature ablation removing the
+    volume-per-atom descriptor alone; and a resampling-based sensitivity
+    analysis using real, bootstrap-resampled joint feature rows instead of
+    independent per-dimension sampling.
+32. `32_build_robustness_tables.py` -- builds the LaTeX table fragments for
+    `30` and `31` above.
 
 Run in this order from the top-level project directory; each script reads
 from `data/` and writes its results back there, or to `figures/`/`tables/`.
