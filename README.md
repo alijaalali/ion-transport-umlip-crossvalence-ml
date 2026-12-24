@@ -76,6 +76,36 @@ Shared helpers: `common_protocols.py` (train/test protocol definitions),
 `display_names.py` (human-readable labels for plots and tables),
 `metrics_full.py` (the full regression error-metric suite).
 
+24. `24_valence_confound_and_robustness_checks.py` -- recomputes the
+    directional pattern across all 15 model families; a regression of
+    signed bias on mobile-cation valence and DFT barrier magnitude for
+    each foundation potential; a common-subset check restricting the
+    15-model benchmark to the paths shared with the foundation-potential
+    reanalysis; an independent, structure-based validation of the
+    mobile-cation assignment (atomic displacement between NEB endpoints);
+    path-specific structural descriptors (migration distance, coordination
+    change, bottleneck-radius proxy, framework distortion) and their effect
+    on accuracy; cation-balanced vs. row-weighted MAE; and an audit of
+    whether point estimates fall inside their own bootstrap confidence
+    intervals.
+25. `25_leverage_and_uncertainty_validation.py` -- a leakage-free
+    re-implementation of the high-leverage-point removal check (candidate
+    points identified from a training-only PCA/hat-matrix fit, never from
+    test-set residuals, across three independent random-split seeds), and
+    mean predictive-interval width for Gaussian process regression.
+26. `26_gp_uncertainty_detail.py` -- full Gaussian-process-native vs.
+    bootstrap-ensemble uncertainty comparison: mean/median interval width,
+    interval score, and the Spearman correlation between predicted
+    uncertainty and absolute error, every protocol.
+27. `27_additional_figures.py` -- per-model signed-bias and
+    confound-regression bar charts; a conventional horizontal bar chart of
+    the Sobol sensitivity indices.
+28. `28_feature_ablation_figure_update.py` -- regenerates the feature-set
+    ablation figure with bootstrap confidence intervals and naive-baseline
+    reference lines.
+29. `29_additional_tables.py` -- builds the LaTeX table fragments for every
+    analysis in `24`-`26` above.
+
 Run in this order from the top-level project directory; each script reads
 from `data/` and writes its results back there, or to `figures/`/`tables/`.
 
